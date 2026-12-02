@@ -1,0 +1,18 @@
+{
+    "classes": [
+        {
+            "className": "ChapterListModel",
+            "lineNumber": 6,
+            "object": true,
+            "qualifiedClassName": "ChapterListModel",
+            "superClasses": [
+                {
+                    "access": "public",
+                    "name": "QObject"
+                }
+            ]
+        }
+    ],
+    "inputFile": "ChapterListModel.h",
+    "outputRevision": 69
+}

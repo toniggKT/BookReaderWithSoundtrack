@@ -1,0 +1,21 @@
+<RCC>
+  <qresource prefix="/qt/qml/BookReader/">
+    <file alias="qml/Main.qml">C:/Users/Tatiana/Desktop/BookReaderWithSoundtrack/qml/Main.qml</file>
+    <file alias="qml/pages/HomePage.qml">C:/Users/Tatiana/Desktop/BookReaderWithSoundtrack/qml/pages/HomePage.qml</file>
+    <file alias="qml/pages/LoginPage.qml">C:/Users/Tatiana/Desktop/BookReaderWithSoundtrack/qml/pages/LoginPage.qml</file>
+    <file alias="qml/pages/ProfilePage.qml">C:/Users/Tatiana/Desktop/BookReaderWithSoundtrack/qml/pages/ProfilePage.qml</file>
+    <file alias="qml/pages/FavoritesPage.qml">C:/Users/Tatiana/Desktop/BookReaderWithSoundtrack/qml/pages/FavoritesPage.qml</file>
+    <file alias="qml/pages/MyBooksPage.qml">C:/Users/Tatiana/Desktop/BookReaderWithSoundtrack/qml/pages/MyBooksPage.qml</file>
+    <file alias="qml/pages/BookCoverPage.qml">C:/Users/Tatiana/Desktop/BookReaderWithSoundtrack/qml/pages/BookCoverPage.qml</file>
+    <file alias="qml/pages/ChaptersNavPage.qml">C:/Users/Tatiana/Desktop/BookReaderWithSoundtrack/qml/pages/ChaptersNavPage.qml</file>
+    <file alias="qml/pages/ChapterReaderPage.qml">C:/Users/Tatiana/Desktop/BookReaderWithSoundtrack/qml/pages/ChapterReaderPage.qml</file>
+    <file alias="qml/pages/ChapterAuthorPage.qml">C:/Users/Tatiana/Desktop/BookReaderWithSoundtrack/qml/pages/ChapterAuthorPage.qml</file>
+    <file alias="qml/pages/ChapterEditorPage.qml">C:/Users/Tatiana/Desktop/BookReaderWithSoundtrack/qml/pages/ChapterEditorPage.qml</file>
+    <file alias="qml/pages/TrackPickerPage.qml">C:/Users/Tatiana/Desktop/BookReaderWithSoundtrack/qml/pages/TrackPickerPage.qml</file>
+    <file alias="qml/components/BookCard.qml">C:/Users/Tatiana/Desktop/BookReaderWithSoundtrack/qml/components/BookCard.qml</file>
+    <file alias="qml/components/AudioPlayerBar.qml">C:/Users/Tatiana/Desktop/BookReaderWithSoundtrack/qml/components/AudioPlayerBar.qml</file>
+    <file alias="qml/components/ParagraphDelegate.qml">C:/Users/Tatiana/Desktop/BookReaderWithSoundtrack/qml/components/ParagraphDelegate.qml</file>
+    <file alias="qml/components/TopBar.qml">C:/Users/Tatiana/Desktop/BookReaderWithSoundtrack/qml/components/TopBar.qml</file>
+  </qresource>
+</RCC>
+

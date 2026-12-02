@@ -1,0 +1,18 @@
+{
+    "classes": [
+        {
+            "className": "BookListModel",
+            "lineNumber": 6,
+            "object": true,
+            "qualifiedClassName": "BookListModel",
+            "superClasses": [
+                {
+                    "access": "public",
+                    "name": "QObject"
+                }
+            ]
+        }
+    ],
+    "inputFile": "BookListModel.h",
+    "outputRevision": 69
+}

@@ -1,0 +1,18 @@
+{
+    "classes": [
+        {
+            "className": "TrackValidator",
+            "lineNumber": 6,
+            "object": true,
+            "qualifiedClassName": "TrackValidator",
+            "superClasses": [
+                {
+                    "access": "public",
+                    "name": "QObject"
+                }
+            ]
+        }
+    ],
+    "inputFile": "TrackValidator.h",
+    "outputRevision": 69
+}

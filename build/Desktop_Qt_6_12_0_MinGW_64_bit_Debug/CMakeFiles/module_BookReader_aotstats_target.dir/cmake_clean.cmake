@@ -1,0 +1,41 @@
+file(REMOVE_RECURSE
+  ".rcc/qmlcache/BookReader_qml_Main_qml.cpp"
+  ".rcc/qmlcache/BookReader_qml_Main_qml.cpp.aotstats"
+  ".rcc/qmlcache/BookReader_qml_components_AudioPlayerBar_qml.cpp"
+  ".rcc/qmlcache/BookReader_qml_components_AudioPlayerBar_qml.cpp.aotstats"
+  ".rcc/qmlcache/BookReader_qml_components_BookCard_qml.cpp"
+  ".rcc/qmlcache/BookReader_qml_components_BookCard_qml.cpp.aotstats"
+  ".rcc/qmlcache/BookReader_qml_components_ParagraphDelegate_qml.cpp"
+  ".rcc/qmlcache/BookReader_qml_components_ParagraphDelegate_qml.cpp.aotstats"
+  ".rcc/qmlcache/BookReader_qml_components_TopBar_qml.cpp"
+  ".rcc/qmlcache/BookReader_qml_components_TopBar_qml.cpp.aotstats"
+  ".rcc/qmlcache/BookReader_qml_pages_BookCoverPage_qml.cpp"
+  ".rcc/qmlcache/BookReader_qml_pages_BookCoverPage_qml.cpp.aotstats"
+  ".rcc/qmlcache/BookReader_qml_pages_ChapterAuthorPage_qml.cpp"
+  ".rcc/qmlcache/BookReader_qml_pages_ChapterAuthorPage_qml.cpp.aotstats"
+  ".rcc/qmlcache/BookReader_qml_pages_ChapterEditorPage_qml.cpp"
+  ".rcc/qmlcache/BookReader_qml_pages_ChapterEditorPage_qml.cpp.aotstats"
+  ".rcc/qmlcache/BookReader_qml_pages_ChapterReaderPage_qml.cpp"
+  ".rcc/qmlcache/BookReader_qml_pages_ChapterReaderPage_qml.cpp.aotstats"
+  ".rcc/qmlcache/BookReader_qml_pages_ChaptersNavPage_qml.cpp"
+  ".rcc/qmlcache/BookReader_qml_pages_ChaptersNavPage_qml.cpp.aotstats"
+  ".rcc/qmlcache/BookReader_qml_pages_FavoritesPage_qml.cpp"
+  ".rcc/qmlcache/BookReader_qml_pages_FavoritesPage_qml.cpp.aotstats"
+  ".rcc/qmlcache/BookReader_qml_pages_HomePage_qml.cpp"
+  ".rcc/qmlcache/BookReader_qml_pages_HomePage_qml.cpp.aotstats"
+  ".rcc/qmlcache/BookReader_qml_pages_LoginPage_qml.cpp"
+  ".rcc/qmlcache/BookReader_qml_pages_LoginPage_qml.cpp.aotstats"
+  ".rcc/qmlcache/BookReader_qml_pages_MyBooksPage_qml.cpp"
+  ".rcc/qmlcache/BookReader_qml_pages_MyBooksPage_qml.cpp.aotstats"
+  ".rcc/qmlcache/BookReader_qml_pages_ProfilePage_qml.cpp"
+  ".rcc/qmlcache/BookReader_qml_pages_ProfilePage_qml.cpp.aotstats"
+  ".rcc/qmlcache/BookReader_qml_pages_TrackPickerPage_qml.cpp"
+  ".rcc/qmlcache/BookReader_qml_pages_TrackPickerPage_qml.cpp.aotstats"
+  ".rcc/qmlcache/module_BookReader.aotstats"
+  "CMakeFiles/module_BookReader_aotstats_target"
+)
+
+# Per-language clean rules from dependency scanning.
+foreach(lang )
+  include(CMakeFiles/module_BookReader_aotstats_target.dir/cmake_clean_${lang}.cmake OPTIONAL)
+endforeach()

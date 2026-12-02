@@ -1,0 +1,21 @@
+module BookReader
+typeinfo BookReader.qmltypes
+prefer :/qt/qml/BookReader/
+Main 1.0 qml/Main.qml
+HomePage 1.0 qml/pages/HomePage.qml
+LoginPage 1.0 qml/pages/LoginPage.qml
+ProfilePage 1.0 qml/pages/ProfilePage.qml
+FavoritesPage 1.0 qml/pages/FavoritesPage.qml
+MyBooksPage 1.0 qml/pages/MyBooksPage.qml
+BookCoverPage 1.0 qml/pages/BookCoverPage.qml
+ChaptersNavPage 1.0 qml/pages/ChaptersNavPage.qml
+ChapterReaderPage 1.0 qml/pages/ChapterReaderPage.qml
+ChapterAuthorPage 1.0 qml/pages/ChapterAuthorPage.qml
+ChapterEditorPage 1.0 qml/pages/ChapterEditorPage.qml
+TrackPickerPage 1.0 qml/pages/TrackPickerPage.qml
+BookCard 1.0 qml/components/BookCard.qml
+AudioPlayerBar 1.0 qml/components/AudioPlayerBar.qml
+ParagraphDelegate 1.0 qml/components/ParagraphDelegate.qml
+TopBar 1.0 qml/components/TopBar.qml
+depends QtQuick
+
