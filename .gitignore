@@ -1,0 +1,63 @@
+# Папки сборки CMake/Qt
+build/
+build-*/
+cmake-build-*/
+
+# Артефакты Qt
+*.pro.user
+*.pro.user.*
+.qmake.stash
+*.qrc.depends
+*.o
+*.obj
+*.exe
+*.dll
+*.so
+*.dylib
+*.lib
+*.a
+*.exp
+*.pdb
+*.ilk
+
+# QML cache
+.qmlcache/
+*.qmlc
+*.jsc
+
+# Автогенерация
+*_autogen/
+moc_*.cpp
+qrc_*.cpp
+ui_*.h
+
+# IDE
+.idea/
+.vs/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Система
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Логи
+*.log
+CMakeCache.txt
+CMakeFiles/
+Makefile
+cmake_install.cmake
+install_manifest.txt
+CTestTestfile.cmake
+
+# Бинарники
+bin/
+lib/
+
+# БД (если создаются локально)
+*.db
+*.sqlite
+*.sqlite3

@@ -20,22 +20,33 @@ Rectangle {
         anchors.margins: 8
         spacing: 8
 
+        // Обложка: показываем изображение, если coverPath задан
         Rectangle {
             width: parent.width
             height: 140
             radius: 6
             color: "#B5C9C3"
 
+            Image {
+                anchors.fill: parent
+                anchors.margins: 4
+                fillMode: Image.PreserveAspectCrop
+                visible: root.coverPath.length > 0
+                source: root.coverPath.length > 0 ? "file:///" + root.coverPath : ""
+            }
+
             Text {
                 anchors.centerIn: parent
                 text: "Обложка"
                 color: "#FFFFFF"
                 font.pixelSize: 14
+                visible: root.coverPath.length === 0
             }
         }
 
         Text {
             width: parent.width
+            height: 50
             text: root.bookTitle
             font.pixelSize: 12
             font.bold: true
@@ -51,12 +62,6 @@ Rectangle {
         cursorShape: Qt.PointingHandCursor
         onClicked: {
             root.clicked()
-            if (root.stackViewRef) {
-                root.stackViewRef.push("qrc:/qt/qml/BookReader/qml/pages/BookCoverPage.qml", {
-                    bookTitle: root.bookTitle,
-                    stackViewRef: root.stackViewRef
-                })
-            }
         }
     }
 }

@@ -1,8 +1,0 @@
-C:/Users/Tatiana/Desktop/BookReaderWithSoundtrack/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/BookReader_autogen/include/../M4YTXQ7V2H/moc_BookListModel.cpp.json
-C:/Users/Tatiana/Desktop/BookReaderWithSoundtrack/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/BookReader_autogen/include/../M4YTXQ7V2H/moc_ChapterListModel.cpp.json
-C:/Users/Tatiana/Desktop/BookReaderWithSoundtrack/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/BookReader_autogen/include/../M4YTXQ7V2H/moc_ParagraphModel.cpp.json
-C:/Users/Tatiana/Desktop/BookReaderWithSoundtrack/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/BookReader_autogen/include/../M7KQ2GL7XF/moc_DatabaseManager.cpp.json
-C:/Users/Tatiana/Desktop/BookReaderWithSoundtrack/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/BookReader_autogen/include/../PRMOGMWJPH/moc_AudioManager.cpp.json
-C:/Users/Tatiana/Desktop/BookReaderWithSoundtrack/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/BookReader_autogen/include/../PRMOGMWJPH/moc_BookParser.cpp.json
-C:/Users/Tatiana/Desktop/BookReaderWithSoundtrack/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/BookReader_autogen/include/../PRMOGMWJPH/moc_TrackValidator.cpp.json
-C:/Users/Tatiana/Desktop/BookReaderWithSoundtrack/build/Desktop_Qt_6_12_0_MinGW_64_bit_Debug/BookReader_autogen/include/../PRMOGMWJPH/moc_UserManager.cpp.json

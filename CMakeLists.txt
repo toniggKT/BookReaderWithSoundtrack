@@ -3,12 +3,13 @@ project(BookReaderWithSoundtrack VERSION 1.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
-
 set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
 set(CMAKE_AUTOUIC ON)
 
-find_package(Qt6 REQUIRED COMPONENTS Quick QuickControls2 Sql Multimedia Network Core Gui)
+# ← ДОБАВЛЕН модуль Xml для BookParser (QDomDocument)
+find_package(Qt6 REQUIRED COMPONENTS Quick QuickControls2 Sql Multimedia Network Core Gui Xml)
+
 qt_standard_project_setup(REQUIRES 6.5)
 
 qt_add_executable(BookReader
@@ -39,6 +40,8 @@ qt_add_qml_module(BookReader
         qml/pages/ChapterAuthorPage.qml
         qml/pages/ChapterEditorPage.qml
         qml/pages/TrackPickerPage.qml
+        qml/pages/BookCreationPage.qml
+        qml/pages/BookEditPage.qml
         qml/components/BookCard.qml
         qml/components/AudioPlayerBar.qml
         qml/components/ParagraphDelegate.qml
@@ -51,6 +54,7 @@ qt_add_qml_module(BookReader
         resources/icons/edit.svg
         resources/fonts/main.ttf
         db/schema.sql
+
 )
 
 target_link_libraries(BookReader PRIVATE
@@ -61,6 +65,7 @@ target_link_libraries(BookReader PRIVATE
     Qt6::Network
     Qt6::Core
     Qt6::Gui
+    Qt6::Xml        # ← ДОБАВЛЕНО для QDomDocument
 )
 
 if(WIN32)
