@@ -63,7 +63,6 @@ bool UserManager::registerUser(const QString &email, const QString &password) {
         return false;
     }
 
-    // Хешируем пароль
     QString passwordHash = hashPassword(password);
 
     QSqlQuery insertQuery(m_db);

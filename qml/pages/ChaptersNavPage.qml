@@ -27,7 +27,6 @@ Rectangle {
             contentHeight: contentColumn.height
             clip: true
 
-            // Ограничиваем ширину и центрируем
             Column {
                 id: contentColumn
                 width: Math.min(root.width - 32, 600)

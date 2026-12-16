@@ -34,7 +34,6 @@ Rectangle {
                 padding: 16
                 spacing: 16
 
-                // Поле для номера главы
                 RowLayout {
                     Layout.fillWidth: true
 
@@ -106,7 +105,6 @@ Rectangle {
 
                         var paragraphsData = loadedChapters[0].paragraphs
 
-                        // Вызываем новый метод, который умеет и создавать, и заменять
                         var success = bookParser.saveOrUpdateChapter(
                             root.bookId,
                             chapterTitleField.text,
@@ -118,9 +116,6 @@ Rectangle {
                             console.log("Глава успешно сохранена/обновлена!")
                             successText.text = "Глава " + root.chapterNumber + " сохранена!"
                             successText.visible = true
-
-                            // Обновляем список глав на странице навигации (если она открыта)
-                            // chapterListModel.loadByBookId(root.bookId)
 
                             timer.start()
                         } else {

@@ -10,7 +10,6 @@ Rectangle {
 
     property var stackViewRef: StackView.view
 
-    // Функция для создания и открытия BookCoverPage с передачей всех свойств до отображения
     function openBookCover(bookId, bookTitle, annotation, coverPath, authorId, authorEmail) {
         if (!root.stackViewRef)
             return

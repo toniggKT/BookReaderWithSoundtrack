@@ -74,9 +74,7 @@ Rectangle {
                     font.pixelSize: 16
 
                     onTextChanged: {
-                        // Автоматически обновляем заголовок TopBar
                         if (text.length > 0) {
-                            // Можно использовать через сигнал
                         }
                     }
                 }
@@ -111,7 +109,6 @@ Rectangle {
                     onClicked: fileDialog.open()
                 }
 
-                // Информация о загруженных главах
                 Text {
                     visible: loadedChapters.length > 0
                     text: "Загружено глав: " + loadedChapters.length +
@@ -121,7 +118,6 @@ Rectangle {
                     font.bold: true
                 }
 
-                // Предпросмотр первых абзацев
                 Repeater {
                     model: loadedChapters.length > 0 ?
                            Math.min(3, loadedChapters[0].paragraphs.length) : 0
@@ -204,15 +200,12 @@ Rectangle {
                         if (success) {
                             console.log("Книга успешно сохранена в БД!")
 
-                            // Перезагружаем список книг
                             bookListModel.loadAllBooks()
                             console.log("Список книг обновлён. Всего книг:", bookListModel.rowCount())
 
-                            // Показываем уведомление
-                            successText.text = "✅ Книга '" + titleField.text + "' успешно создана!"
+                            successText.text = "Книга '" + titleField.text + "' успешно создана!"
                             successText.visible = true
 
-                            // Возвращаемся на главную через 1.5 секунды
                             timer.start()
                         } else {
                             console.log("Ошибка сохранения:", bookParser.lastError())
@@ -222,7 +215,6 @@ Rectangle {
                     }
                 }
 
-                // Сообщения об успехе/ошибке
                 Text {
                     id: successText
                     visible: false
@@ -244,7 +236,6 @@ Rectangle {
                     width: parent.width
                 }
 
-                // Отступ снизу
                 Item {
                     width: 1
                     height: 40
@@ -303,7 +294,6 @@ Rectangle {
         interval: 1500
         onTriggered: {
             if (root.stackViewRef) {
-                // Возвращаемся на главную
                 root.stackViewRef.pop()
             }
         }
@@ -323,11 +313,10 @@ Rectangle {
                 console.log("Первый абзац:", chapters[0].paragraphs[0].text)
             }
 
-            // Скрываем сообщения об ошибках
             errorText.visible = false
         } else {
             console.log("Ошибка загрузки файла:", bookParser.lastError())
-            errorText.text = "❌ " + bookParser.lastError()
+            errorText.text = "Error: " + bookParser.lastError()
             errorText.visible = true
         }
     }

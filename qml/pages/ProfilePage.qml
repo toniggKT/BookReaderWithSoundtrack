@@ -64,7 +64,6 @@ Rectangle {
                     }
                 }
 
-                // Кнопки навигации
                 Button {
                     width: parent.width
                     text: "Созданные книги"

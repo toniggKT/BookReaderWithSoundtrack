@@ -7,7 +7,6 @@ set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
 set(CMAKE_AUTOUIC ON)
 
-# ← ДОБАВЛЕН модуль Xml для BookParser (QDomDocument)
 find_package(Qt6 REQUIRED COMPONENTS Quick QuickControls2 Sql Multimedia Network Core Gui Xml)
 
 qt_standard_project_setup(REQUIRES 6.5)
@@ -65,7 +64,7 @@ target_link_libraries(BookReader PRIVATE
     Qt6::Network
     Qt6::Core
     Qt6::Gui
-    Qt6::Xml        # ← ДОБАВЛЕНО для QDomDocument
+    Qt6::Xml
 )
 
 if(WIN32)

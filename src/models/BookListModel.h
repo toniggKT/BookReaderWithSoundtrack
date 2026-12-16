@@ -31,7 +31,6 @@ public:
 
     void setDatabase(QSqlDatabase db);
 
-    // Методы загрузки
     Q_INVOKABLE void loadAllBooks();
     Q_INVOKABLE void loadByAuthor(int userId);
     Q_INVOKABLE void loadFavorites(int userId);

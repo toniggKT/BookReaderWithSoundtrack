@@ -31,7 +31,6 @@ public:
 
     Q_INVOKABLE void loadByBookId(int bookId);
 
-    // ДОБАВИТЬ ЭТИ МЕТОДЫ
     Q_INVOKABLE int getChapterId(int index) const;
     Q_INVOKABLE QString getChapterTitle(int index) const;
     Q_INVOKABLE int getChapterOrderIndex(int index) const;

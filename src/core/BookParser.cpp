@@ -180,7 +180,7 @@ bool BookParser::saveBook(int userId, const QString &title, const QString &annot
 
     QSqlQuery query(m_db);
 
-    // 1. Создаём запись книги
+    //Создаём запись книги
     query.prepare(
         "INSERT INTO Books (author_id, title, annotation, cover_path) "
         "VALUES (:author_id, :title, :annotation, :cover_path) "
@@ -205,7 +205,7 @@ bool BookParser::saveBook(int userId, const QString &title, const QString &annot
     int bookId = query.value(0).toInt();
     qDebug() << "Книга создана с ID:" << bookId;
 
-    // 2. Создаём главы и абзацы
+    //Создаём главы и абзацы
     for (const QVariant &chapterVar : chapters) {
         QVariantMap chapterMap = chapterVar.toMap();
 
@@ -289,7 +289,6 @@ bool BookParser::saveOrUpdateChapter(int bookId, const QString &title,
     QSqlQuery query(m_db);
     int chapterId = -1;
 
-    // 1. Проверяем, существует ли уже глава с таким номером
     query.prepare("SELECT id FROM Chapters WHERE book_id = :book_id AND order_index = :order_index");
     query.bindValue(":book_id", bookId);
     query.bindValue(":order_index", orderIndex);
@@ -297,7 +296,6 @@ bool BookParser::saveOrUpdateChapter(int bookId, const QString &title,
     if (query.exec() && query.next()) {
         chapterId = query.value(0).toInt();
 
-        // ОБНОВЛЕНИЕ СУЩЕСТВУЮЩЕЙ ГЛАВЫ
         QSqlQuery updateQuery(m_db);
         updateQuery.prepare("UPDATE Chapters SET title = :title WHERE id = :id");
         updateQuery.bindValue(":title", title);
@@ -308,7 +306,6 @@ bool BookParser::saveOrUpdateChapter(int bookId, const QString &title,
             return false;
         }
 
-        // Удаляем старые абзацы перед добавлением новых
         QSqlQuery deleteParaQuery(m_db);
         deleteParaQuery.prepare("DELETE FROM Paragraphs WHERE chapter_id = :chapter_id");
         deleteParaQuery.bindValue(":chapter_id", chapterId);
@@ -316,7 +313,6 @@ bool BookParser::saveOrUpdateChapter(int bookId, const QString &title,
 
         qDebug() << "Глава" << orderIndex << "обновлена (ID:" << chapterId << ")";
     } else {
-        // СОЗДАНИЕ НОВОЙ ГЛАВЫ
         QSqlQuery insertQuery(m_db);
         insertQuery.prepare(
             "INSERT INTO Chapters (book_id, title, order_index, status) "
@@ -335,7 +331,7 @@ bool BookParser::saveOrUpdateChapter(int bookId, const QString &title,
         qDebug() << "Создана новая глава" << orderIndex << "(ID:" << chapterId << ")";
     }
 
-    // 2. Добавляем абзацы (для новой или обновленной главы)
+    // Добавляем абзацы (для новой или обновленной главы)
     for (const QVariant &paraVar : paragraphs) {
         QVariantMap paraMap = paraVar.toMap();
 

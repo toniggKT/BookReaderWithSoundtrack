@@ -14,7 +14,6 @@ Rectangle {
     property int bookId: -1
     property string bookTitle: ""
 
-    // Индекс текущей главы в списке
     property int currentChapterIndex: -1
 
     ColumnLayout {
@@ -128,12 +127,10 @@ Rectangle {
         console.log("ChapterReaderPage открыт. bookId:", root.bookId, "chapterId:", root.chapterId)
 
         if (root.bookId > 0) {
-            // Загружаем список глав книги
             chapterListModel.loadByBookId(root.bookId)
         }
     }
 
-    // Когда список глав загружен
     Connections {
         target: chapterListModel
 
@@ -182,7 +179,6 @@ Rectangle {
         root.chapterTitle = title
         root.currentChapterIndex = index
 
-        // Загружаем абзацы для этой главы
         paragraphModel.loadByChapterId(id)
     }
 }

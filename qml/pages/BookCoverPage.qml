@@ -39,7 +39,6 @@ Rectangle {
                 padding: 24
                 spacing: 20
 
-                // Обложка — внутри Flickable, не перекрывает TopBar
                 Rectangle {
                     width: 200
                     height: 280
@@ -76,7 +75,7 @@ Rectangle {
                     horizontalAlignment: Text.AlignHCenter
                 }
 
-                // Имя автора (email) вместо просто "Автор"
+                // Имя автора
                 Text {
                     text: root.authorEmail.length > 0 ? root.authorEmail : "Автор"
                     font.pixelSize: 16
