@@ -30,10 +30,12 @@ public:
     void setDatabase(QSqlDatabase db);
 
     Q_INVOKABLE void loadByBookId(int bookId);
+    Q_INVOKABLE void clear();
 
     Q_INVOKABLE int getChapterId(int index) const;
     Q_INVOKABLE QString getChapterTitle(int index) const;
     Q_INVOKABLE int getChapterOrderIndex(int index) const;
+
 
     int rowCount(const QModelIndex &parent = QModelIndex()) const override;
     QVariant data(const QModelIndex &index, int role = Qt::DisplayRole) const override;

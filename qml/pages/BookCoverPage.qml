@@ -100,7 +100,7 @@ Rectangle {
                     Material.background: "#B5C9C3"
                     Material.foreground: "#FFFFFF"
                     onClicked: {
-                        if (root.stackViewRef) {
+                        if (root.stackViewRef && root.bookId > 0) {
                             root.stackViewRef.push(
                                 "qrc:/qt/qml/BookReader/qml/pages/ChapterReaderPage.qml",
                                 {
@@ -109,6 +109,8 @@ Rectangle {
                                     bookTitle: root.bookTitle
                                 }
                             )
+                        } else {
+                            console.log("Книга не имеет ID — это заглушка")
                         }
                     }
                 }
@@ -118,7 +120,12 @@ Rectangle {
                     text: "Навигация по главам"
                     Material.background: "#E7CFCD"
                     Material.foreground: "#2C2C2C"
+                    enabled: root.bookId > 0
                     onClicked: {
+                        if (root.bookId <= 0) {
+                            console.log("Это заглушка, книга не существует")
+                            return
+                        }
                         if (root.stackViewRef) {
                             root.stackViewRef.push(
                                 "qrc:/qt/qml/BookReader/qml/pages/ChaptersNavPage.qml",
@@ -131,6 +138,7 @@ Rectangle {
                         }
                     }
                 }
+
 
                 Button {
                     width: parent.width

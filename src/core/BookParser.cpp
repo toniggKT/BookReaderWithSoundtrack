@@ -180,7 +180,6 @@ bool BookParser::saveBook(int userId, const QString &title, const QString &annot
 
     QSqlQuery query(m_db);
 
-    //Создаём запись книги
     query.prepare(
         "INSERT INTO Books (author_id, title, annotation, cover_path) "
         "VALUES (:author_id, :title, :annotation, :cover_path) "
@@ -205,7 +204,6 @@ bool BookParser::saveBook(int userId, const QString &title, const QString &annot
     int bookId = query.value(0).toInt();
     qDebug() << "Книга создана с ID:" << bookId;
 
-    //Создаём главы и абзацы
     for (const QVariant &chapterVar : chapters) {
         QVariantMap chapterMap = chapterVar.toMap();
 
@@ -331,7 +329,7 @@ bool BookParser::saveOrUpdateChapter(int bookId, const QString &title,
         qDebug() << "Создана новая глава" << orderIndex << "(ID:" << chapterId << ")";
     }
 
-    // Добавляем абзацы (для новой или обновленной главы)
+    // Добавляем абзацы
     for (const QVariant &paraVar : paragraphs) {
         QVariantMap paraMap = paraVar.toMap();
 
@@ -350,6 +348,213 @@ bool BookParser::saveOrUpdateChapter(int bookId, const QString &title,
         }
     }
 
+    return true;
+}
+
+bool BookParser::saveSoundtrack(int paragraphId, const QString &trackPath) {
+    if (!m_db.isOpen()) {
+        m_lastError = "База данных не открыта";
+        return false;
+    }
+
+    QSqlQuery query(m_db);
+    query.prepare(
+        "INSERT INTO UserTracks (paragraph_id, track_path) "
+        "VALUES (:paragraph_id, :track_path) "
+        "ON CONFLICT (paragraph_id) DO UPDATE SET track_path = :track_path"
+        );
+    query.bindValue(":paragraph_id", paragraphId);
+    query.bindValue(":track_path", trackPath);
+
+    if (!query.exec()) {
+        m_lastError = "Ошибка сохранения саундтрека: " + query.lastError().text();
+        qCritical() << m_lastError;
+        return false;
+    }
+
+    qDebug() << "Саундтрек сохранен для абзаца:" << paragraphId;
+    return true;
+}
+
+int BookParser::getOrCreateUserTrack(int userId, const QString &name,
+                                     const QString &filePath) {
+    if (!m_db.isOpen()) {
+        m_lastError = "База данных не открыта";
+        return -1;
+    }
+
+    QSqlQuery query(m_db);
+    query.prepare("SELECT id FROM UserTracks WHERE user_id = :user_id AND file_path = :file_path");
+    query.bindValue(":user_id", userId);
+    query.bindValue(":file_path", filePath);
+
+    if (query.exec() && query.next()) {
+        return query.value(0).toInt();
+    }
+
+    QSqlQuery insertQuery(m_db);
+    insertQuery.prepare(
+        "INSERT INTO UserTracks (user_id, name, file_path) "
+        "VALUES (:user_id, :name, :file_path) "
+        "RETURNING id"
+        );
+    insertQuery.bindValue(":user_id", userId);
+    insertQuery.bindValue(":name", name);
+    insertQuery.bindValue(":file_path", filePath);
+
+    if (!insertQuery.exec() || !insertQuery.next()) {
+        m_lastError = "Ошибка создания UserTrack: " + insertQuery.lastError().text();
+        return -1;
+    }
+
+    return insertQuery.value(0).toInt();
+}
+
+bool BookParser::attachTrackToParagraphRange(int chapterId, int userId,
+                                             int fromOrderIndex, int toOrderIndex,
+                                             const QString &trackPath,
+                                             const QString &trackName) {
+    if (!m_db.isOpen()) {
+        m_lastError = "База данных не открыта";
+        return false;
+    }
+
+    if (trackPath.isEmpty()) {
+        m_lastError = "Путь к треку пустой";
+        return false;
+    }
+
+    if (fromOrderIndex > toOrderIndex) {
+        m_lastError = "Некорректный диапазон абзацев";
+        return false;
+    }
+
+    // Находим ID абзацев
+    QSqlQuery findStart(m_db);
+    findStart.prepare(
+        "SELECT id FROM Paragraphs WHERE chapter_id = :chapter_id AND order_index = :order_index"
+        );
+    findStart.bindValue(":chapter_id", chapterId);
+    findStart.bindValue(":order_index", fromOrderIndex);
+
+    if (!findStart.exec() || !findStart.next()) {
+        m_lastError = "Начальный абзац не найден";
+        return false;
+    }
+    int startParagraphId = findStart.value(0).toInt();
+
+    QSqlQuery findEnd(m_db);
+    findEnd.prepare(
+        "SELECT id FROM Paragraphs WHERE chapter_id = :chapter_id AND order_index = :order_index"
+        );
+    findEnd.bindValue(":chapter_id", chapterId);
+    findEnd.bindValue(":order_index", toOrderIndex);
+
+    if (!findEnd.exec() || !findEnd.next()) {
+        m_lastError = "Конечный абзац не найден";
+        return false;
+    }
+    int endParagraphId = findEnd.value(0).toInt();
+
+    // Находим или создаём UserTrack
+    int userTrackId = getOrCreateUserTrack(userId, trackName, trackPath);
+    if (userTrackId < 0) {
+        return false;
+    }
+
+    // Определяем order_index
+    QSqlQuery maxOrder(m_db);
+    maxOrder.prepare(
+        "SELECT COALESCE(MAX(order_index), 0) FROM AudioTracks WHERE chapter_id = :chapter_id"
+        );
+    maxOrder.bindValue(":chapter_id", chapterId);
+    int nextOrder = 1;
+    if (maxOrder.exec() && maxOrder.next()) {
+        nextOrder = maxOrder.value(0).toInt() + 1;
+    }
+
+    // Вставляем запись
+    QSqlQuery insertAudio(m_db);
+    insertAudio.prepare(
+        "INSERT INTO AudioTracks (chapter_id, user_track_id, start_paragraph_id, "
+        "end_paragraph_id, order_index) "
+        "VALUES (:chapter_id, :user_track_id, :start_id, :end_id, :order_index)"
+        );
+    insertAudio.bindValue(":chapter_id", chapterId);
+    insertAudio.bindValue(":user_track_id", userTrackId);
+    insertAudio.bindValue(":start_id", startParagraphId);
+    insertAudio.bindValue(":end_id", endParagraphId);
+    insertAudio.bindValue(":order_index", nextOrder);
+
+    if (!insertAudio.exec()) {
+        m_lastError = "Ошибка создания AudioTrack: " + insertAudio.lastError().text();
+        return false;
+    }
+
+    qDebug() << "AudioTrack создан: глава" << chapterId
+             << ", абзацы" << fromOrderIndex << "-" << toOrderIndex
+             << ", трек:" << trackName;
+    return true;
+}
+
+int BookParser::getChapterId(int bookId, int orderIndex) {
+    if (!m_db.isOpen()) {
+        m_lastError = "База данных не открыта";
+        return -1;
+    }
+
+    QSqlQuery query(m_db);
+    query.prepare("SELECT id FROM Chapters WHERE book_id = :book_id AND order_index = :order_index");
+    query.bindValue(":book_id", bookId);
+    query.bindValue(":order_index", orderIndex);
+
+    if (query.exec() && query.next()) {
+        return query.value(0).toInt();
+    }
+
+    m_lastError = "Глава не найдена";
+    return -1;
+}
+
+QString BookParser::getFirstTrackForChapter(int chapterId) {
+    if (!m_db.isOpen()) {
+        return "";
+    }
+
+    QSqlQuery query(m_db);
+    query.prepare(
+        "SELECT ut.file_path "
+        "FROM AudioTracks at "
+        "JOIN UserTracks ut ON at.user_track_id = ut.id "
+        "WHERE at.chapter_id = :chapter_id "
+        "ORDER BY at.order_index ASC "
+        "LIMIT 1"
+        );
+    query.bindValue(":chapter_id", chapterId);
+
+    if (query.exec() && query.next()) {
+        return query.value(0).toString();
+    }
+
+    return "";
+}
+
+bool BookParser::removeAudioTracksForChapter(int chapterId) {
+    if (!m_db.isOpen()) {
+        m_lastError = "База данных не открыта";
+        return false;
+    }
+
+    QSqlQuery query(m_db);
+    query.prepare("DELETE FROM AudioTracks WHERE chapter_id = :chapter_id");
+    query.bindValue(":chapter_id", chapterId);
+
+    if (!query.exec()) {
+        m_lastError = "Ошибка удаления AudioTracks: " + query.lastError().text();
+        return false;
+    }
+
+    qDebug() << "Удалены старые AudioTracks для главы" << chapterId;
     return true;
 }
 

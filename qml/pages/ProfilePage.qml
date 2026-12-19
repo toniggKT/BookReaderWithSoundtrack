@@ -67,7 +67,7 @@ Rectangle {
                 Button {
                     width: parent.width
                     text: "Созданные книги"
-                    Material.background: "#B5C9C3"
+                    Material.background: "#CAB1BD"
                     Material.foreground: "#FFFFFF"
                     onClicked: {
                         if (root.stackViewRef) {
@@ -92,41 +92,8 @@ Rectangle {
                     }
                 }
 
-                Button {
-                    width: parent.width
-                    text: "Настройки"
-                    Material.background: "#CAB1BD"
-                    Material.foreground: "#FFFFFF"
-                    onClicked: {
-                        settingsDialog.open()
-                    }
-                }
             }
         }
     }
 
-    Dialog {
-        id: settingsDialog
-        anchors.centerIn: parent
-        width: 400
-        height: 300
-        title: "Настройки"
-
-        Column {
-            anchors.fill: parent
-            spacing: 16
-
-            Text {
-                text: "Здесь будут настройки приложения"
-                font.pixelSize: 16
-                anchors.horizontalCenter: parent.horizontalCenter
-            }
-
-            Button {
-                text: "Закрыть"
-                anchors.horizontalCenter: parent.horizontalCenter
-                onClicked: settingsDialog.close()
-            }
-        }
-    }
 }

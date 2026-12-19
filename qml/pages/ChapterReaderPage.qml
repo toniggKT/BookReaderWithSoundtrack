@@ -13,8 +13,10 @@ Rectangle {
     property string chapterTitle: ""
     property int bookId: -1
     property string bookTitle: ""
-
     property int currentChapterIndex: -1
+
+    // Трек, который сейчас считается активным
+    property string activeTrackPath: ""
 
     ColumnLayout {
         anchors.fill: parent
@@ -25,160 +27,243 @@ Rectangle {
             Layout.fillWidth: true
         }
 
-        Flickable {
+        ListView {
+            id: listView
             Layout.fillWidth: true
             Layout.fillHeight: true
-            contentHeight: contentColumn.height
+            Layout.leftMargin: 24
+            Layout.rightMargin: 24
+            Layout.topMargin: 16
+            Layout.bottomMargin: 80
+            model: paragraphModel
+            spacing: 16
             clip: true
+            boundsBehavior: Flickable.StopAtBounds
 
-            Column {
-                id: contentColumn
-                width: Math.min(root.width - 48, 600)
-                anchors.horizontalCenter: parent.horizontalCenter
-                padding: 24
-                spacing: 16
+            header: Text {
+                width: listView.width
+                text: root.chapterTitle
+                visible: root.chapterTitle.length > 0
+                font.pixelSize: 22
+                font.bold: true
+                color: "#2C2C2C"
+                wrapMode: Text.Wrap
+                bottomPadding: 12
+            }
 
-                // Название главы
-                Text {
-                    visible: root.chapterTitle.length > 0
-                    text: root.chapterTitle
-                    font.pixelSize: 22
-                    font.bold: true
-                    color: "#2C2C2C"
-                    width: parent.width
-                    wrapMode: Text.Wrap
-                }
+            delegate: Rectangle {
+                id: paraItem
+                width: listView.width
+                height: paraRow.height + 20
+                radius: 8
+                color: model.hasTrack ? "#F0F7F4" : "transparent"
+                border.color: model.hasTrack ? "#B5C9C3" : "transparent"
+                border.width: model.hasTrack ? 1 : 0
 
-                // Абзацы
-                Repeater {
-                    model: paragraphModel
+                Behavior on color { ColorAnimation { duration: 150 } }
 
-                    Row {
-                        width: parent.width
-                        spacing: 12
-
-                        Text {
-                            width: 40
-                            text: model.orderIndex + "."
-                            font.pixelSize: 14
-                            color: "#9F9AA4"
-                            font.bold: true
-                        }
-
-                        Text {
-                            width: parent.width - 52
-                            text: model.text
-                            font.pixelSize: 16
-                            color: "#2C2C2C"
-                            wrapMode: Text.Wrap
-                            lineHeight: 1.5
-                        }
-                    }
-                }
-
-                Text {
-                    visible: paragraphModel.rowCount() === 0
-                    text: "В этой главе пока нет текста"
-                    font.pixelSize: 16
-                    color: "#9F9AA4"
-                    anchors.horizontalCenter: parent.horizontalCenter
-                }
-
-                // Навигация между главами
                 Row {
-                    width: parent.width
+                    id: paraRow
+                    anchors.left: parent.left
+                    anchors.right: parent.right
+                    anchors.top: parent.top
+                    anchors.margins: 10
                     spacing: 12
-                    visible: root.bookId > 0
 
-                    Button {
-                        text: "← Предыдущая"
-                        width: (parent.width - 12) / 2
-                        Material.background: "#E7CFCD"
-                        Material.foreground: "#2C2C2C"
-                        enabled: root.currentChapterIndex > 0
-                        onClicked: {
-                            if (root.currentChapterIndex > 0) {
-                                loadChapter(root.currentChapterIndex - 1)
-                            }
-                        }
+                    Text {
+                        width: 40
+                        text: model.orderIndex + "."
+                        font.pixelSize: 14
+                        color: "#9F9AA4"
+                        font.bold: true
+                    }
+
+                    Text {
+                        width: parent.width - 92
+                        text: model.text
+                        font.pixelSize: 16
+                        color: "#2C2C2C"
+                        wrapMode: Text.Wrap
+                        lineHeight: 1.5
                     }
 
                     Button {
-                        text: "Следующая →"
-                        width: (parent.width - 12) / 2
+                        width: 40
+                        height: 40
+                        text: (audioManager.isPlaying && audioManager.currentTrack === model.trackPath) ? "❚❚" : "▶"
+                        visible: model.hasTrack
                         Material.background: "#B5C9C3"
                         Material.foreground: "#FFFFFF"
-                        enabled: root.currentChapterIndex < chapterListModel.rowCount() - 1
+
                         onClicked: {
-                            if (root.currentChapterIndex < chapterListModel.rowCount() - 1) {
-                                loadChapter(root.currentChapterIndex + 1)
+                            if (audioManager.isPlaying && audioManager.currentTrack === model.trackPath) {
+                                audioManager.pause()
+                            } else {
+                                audioManager.play(model.trackPath)
+                                root.activeTrackPath = model.trackPath
                             }
                         }
                     }
                 }
+            }
 
-                Item { width: 1; height: 40 }
+            // Пересчёт при завершении прокрутки
+            onMovementEnded: updateActiveTrack()
+
+            // Пересчёт во время прокрутки (с задержкой, чтобы не дёргать плеер)
+            onContentYChanged: scrollTimer.restart()
+
+            // После загрузки/смены абзацев
+            onCountChanged: Qt.callLater(updateActiveTrack)
+        }
+/*
+        Text {
+            visible: listView.count === 0
+            anchors.centerIn: listView
+            text: "В этой главе пока нет текста"
+            font.pixelSize: 16
+            color: "#9F9AA4"
+        }
+*/
+        // Навигация между главами
+        Row {
+            Layout.fillWidth: true
+            Layout.leftMargin: 24
+            Layout.rightMargin: 24
+            Layout.bottomMargin: 8
+            spacing: 12
+            visible: root.bookId > 0
+
+            // В кнопках навигации по главам:
+            Button {
+                text: "← Предыдущая"
+                width: (parent.width - 12) / 2
+                Material.background: "#B5C9C3"
+                Material.foreground: "#2C2C2C"
+                enabled: root.currentChapterIndex > 0
+                onClicked: {
+                    if (root.currentChapterIndex > 0) {
+                        root.activeTrackPath = ""
+                        audioManager.stop()
+                        loadChapter(root.currentChapterIndex - 1)
+                    }
+                }
+            }
+
+            Button {
+                text: "Следующая →"
+                width: (parent.width - 12) / 2
+                Material.background: "#B5C9C3"
+                Material.foreground: "#FFFFFF"
+                enabled: root.currentChapterIndex < chapterListModel.rowCount() - 1
+                onClicked: {
+                    if (root.currentChapterIndex < chapterListModel.rowCount() - 1) {
+                        root.activeTrackPath = ""
+                        audioManager.stop()
+                        loadChapter(root.currentChapterIndex + 1)
+                    }
+                }
             }
         }
     }
 
-    // При открытии страницы
-    Component.onCompleted: {
-        console.log("ChapterReaderPage открыт. bookId:", root.bookId, "chapterId:", root.chapterId)
 
+    Timer {
+        id: scrollTimer
+        interval: 200
+        onTriggered: updateActiveTrack()
+    }
+
+    function updateActiveTrack() {
+        var newTrack = ""
+        var viewTop = listView.contentY
+        var viewBottom = listView.contentY + listView.height
+
+        for (var i = 0; i < paragraphModel.rowCount(); i++) {
+            var item = listView.itemAtIndex(i)
+            if (!item)
+                continue
+
+            var track = paragraphModel.getTrackPath(i)
+            if (track.length === 0)
+                continue
+
+            // Абзац виден, если пересекается с областью просмотра
+            if (item.y + item.height > viewTop && item.y < viewBottom) {
+                newTrack = track
+                break
+            }
+        }
+
+        if (newTrack === root.activeTrackPath)
+            return
+
+        root.activeTrackPath = newTrack
+
+        if (newTrack.length === 0) {
+            // Ни один абзац с треком не виден — плавно затухаем и останавливаем
+            audioManager.stop()
+        } else {
+            // плавное переключение
+            audioManager.fadeToTrack(newTrack)
+        }
+    }
+
+    Component.onCompleted: {
         if (root.bookId > 0) {
             chapterListModel.loadByBookId(root.bookId)
+        } else if (root.chapterId > 0) {
+            paragraphModel.loadByChapterId(root.chapterId)
+        } else {
+            paragraphModel.clear()
+        }
+    }
+
+    // При смене главы сбрасываем состояние
+    onChapterIdChanged: {
+        root.activeTrackPath = ""
+        audioManager.stop()
+    }
+
+    Connections {
+        target: paragraphModel
+        function onModelReset() {
+            Qt.callLater(updateActiveTrack)
         }
     }
 
     Connections {
         target: chapterListModel
-
         function onModelReset() {
-            console.log("Список глав загружен. Количество:", chapterListModel.rowCount())
-
             if (chapterListModel.rowCount() > 0) {
                 if (root.chapterId > 0) {
-                    // Открыли конкретную главу из навигации - ищем её в списке
                     findCurrentIndex()
                 } else {
-                    // Открыли через "Читать" - загружаем первую главу
-                    console.log("Загружаем первую главу")
                     loadChapter(0)
                 }
             }
         }
     }
 
-    // Находим индекс текущей главы в списке
     function findCurrentIndex() {
         for (var i = 0; i < chapterListModel.rowCount(); i++) {
-            var id = chapterListModel.getChapterId(i)
-            if (id === root.chapterId) {
+            if (chapterListModel.getChapterId(i) === root.chapterId) {
                 root.currentChapterIndex = i
-                console.log("Найдена текущая глава, индекс:", i)
                 return
             }
         }
         root.currentChapterIndex = 0
     }
 
-    // Загружаем главу по индексу
     function loadChapter(index) {
-        if (index < 0 || index >= chapterListModel.rowCount()) {
-            console.log("Индекс вне диапазона:", index)
+        if (index < 0 || index >= chapterListModel.rowCount())
             return
-        }
 
-        var id = chapterListModel.getChapterId(index)
-        var title = chapterListModel.getChapterTitle(index)
-
-        console.log("Загрузка главы:", index, "ID:", id, "Название:", title)
-
-        root.chapterId = id
-        root.chapterTitle = title
+        root.chapterId = chapterListModel.getChapterId(index)
+        root.chapterTitle = chapterListModel.getChapterTitle(index)
         root.currentChapterIndex = index
 
-        paragraphModel.loadByChapterId(id)
+        listView.positionViewAtBeginning()
+        paragraphModel.loadByChapterId(root.chapterId)
     }
 }

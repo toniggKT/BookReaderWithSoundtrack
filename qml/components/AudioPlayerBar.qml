@@ -1,31 +1,62 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Controls.Material
+import QtQuick.Layouts
 
 Rectangle {
     id: root
-    height: 50
+    height: audioManager.isPlaying ? 60 : 0
     color: "#CAB1BD"
-    visible: false
+    Behavior on height { NumberAnimation { duration: 200 } }
 
-    Row {
-        anchors.centerIn: parent
-        spacing: 20
+    RowLayout {
+        anchors.fill: parent
+        anchors.leftMargin: 16
+        anchors.rightMargin: 16
+        spacing: 12
+
+        Text {
+            text: {
+                var track = audioManager.currentTrack
+                if (track.length > 0) {
+                    var parts = track.split("/")
+                    return "♪ " + parts[parts.length - 1]
+                }
+                return ""
+            }
+            font.pixelSize: 14
+            color: "#2C2C2C"
+            Layout.fillWidth: true
+            elide: Text.ElideMiddle
+        }
+
+        Slider {
+            id: volumeSlider
+            from: 0
+            to: 100
+            value: audioManager.volume
+            Layout.preferredWidth: 100
+            onValueChanged: audioManager.setVolume(value)
+        }
 
         Button {
-            text: "▶"
-            font.pixelSize: 18
+            text: audioManager.isPlaying ? "❚❚" : "▶"
             Material.background: "#B5C9C3"
             Material.foreground: "#FFFFFF"
-            onClicked: console.log("Play/Pause")
+            onClicked: {
+                if (audioManager.isPlaying) {
+                    audioManager.pause()
+                } else if (audioManager.currentTrack.length > 0) {
+                    audioManager.play(audioManager.currentTrack)
+                }
+            }
         }
 
         Button {
             text: "■"
-            font.pixelSize: 18
-            Material.background: "#E7CFCD"
-            Material.foreground: "#2C2C2C"
-            onClicked: console.log("Stop")
+            Material.background: "#B5C9C3"
+            Material.foreground: "#FFFFFF"
+            onClicked: audioManager.fadeOut()
         }
     }
 }

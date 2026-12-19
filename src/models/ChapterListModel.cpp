@@ -103,3 +103,11 @@ int ChapterListModel::getChapterOrderIndex(int index) const {
         return -1;
     return m_chapters[index].orderIndex;
 }
+
+void ChapterListModel::clear() {
+    beginResetModel();
+    m_chapters.clear();
+    endResetModel();
+    qDebug() << "Модель глав очищена";
+}
+

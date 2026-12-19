@@ -44,6 +44,20 @@ public:
                                          int orderIndex, const QVariantList &paragraphs);
     Q_INVOKABLE bool updateBook(int bookId, const QString &title,
                                 const QString &annotation, const QString &coverPath);
+    Q_INVOKABLE bool saveSoundtrack(int paragraphId, const QString &trackPath);
+
+    Q_INVOKABLE int getOrCreateUserTrack(int userId, const QString &name,
+                                         const QString &filePath);
+
+    Q_INVOKABLE bool attachTrackToParagraphRange(int chapterId, int userId,
+                                                 int fromOrderIndex, int toOrderIndex,
+                                                 const QString &trackPath,
+                                                 const QString &trackName);
+
+    Q_INVOKABLE int getChapterId(int bookId, int orderIndex);
+    Q_INVOKABLE bool removeAudioTracksForChapter(int chapterId);
+
+    Q_INVOKABLE QString getFirstTrackForChapter(int chapterId);
 
 private:
     QList<Paragraph> splitTextIntoParagraphs(const QString &text);

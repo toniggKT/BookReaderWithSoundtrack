@@ -105,6 +105,8 @@ Rectangle {
     Component.onCompleted: {
         if (root.bookId > 0) {
             chapterListModel.loadByBookId(root.bookId)
+        } else {
+            chapterListModel.clear()
         }
     }
 }

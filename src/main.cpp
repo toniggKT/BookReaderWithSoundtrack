@@ -10,6 +10,8 @@
 #include "models/BookListModel.h"
 #include "models/ChapterListModel.h"
 #include "models/ParagraphModel.h"
+#include "core/AudioManager.h"
+#include "core/TrackValidator.h"
 
 int main(int argc, char *argv[]) {
     QGuiApplication app(argc, argv);
@@ -54,6 +56,9 @@ int main(int argc, char *argv[]) {
     ParagraphModel paragraphModel;
     paragraphModel.setDatabase(db);
 
+    AudioManager audioManager;
+    TrackValidator trackValidator;
+
     QQmlApplicationEngine engine;
 
     // Регистрируем объекты в QML контексте
@@ -62,6 +67,8 @@ int main(int argc, char *argv[]) {
     engine.rootContext()->setContextProperty("bookListModel", &bookListModel);
     engine.rootContext()->setContextProperty("chapterListModel", &chapterListModel);
     engine.rootContext()->setContextProperty("paragraphModel", &paragraphModel);
+    engine.rootContext()->setContextProperty("audioManager", &audioManager);
+    engine.rootContext()->setContextProperty("trackValidator", &trackValidator);
 
     engine.loadFromModule("BookReader", "Main");
 
