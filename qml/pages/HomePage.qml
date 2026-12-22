@@ -10,6 +10,14 @@ Rectangle {
 
     property var stackViewRef: StackView.view
 
+    StackView.onActivated: {
+            bookListModel.loadAllBooks()
+    }
+
+    Component.onCompleted: {
+            bookListModel.loadAllBooks()
+    }
+
     function openBookCover(bookId, bookTitle, annotation, coverPath, authorId, authorEmail) {
         if (!root.stackViewRef)
             return

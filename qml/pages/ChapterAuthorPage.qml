@@ -4,6 +4,8 @@ import QtQuick.Controls.Material
 import QtQuick.Layouts
 import BookReader 1.0
 
+//неиспользуемая заглушка
+
 Rectangle {
     id: root
     color: "#FFFFFF"

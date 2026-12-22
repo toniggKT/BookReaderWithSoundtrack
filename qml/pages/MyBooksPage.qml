@@ -10,31 +10,6 @@ Rectangle {
 
     property var stackViewRef: null
 
-    function openBookCover(bookId, bookTitle, annotation, coverPath, authorId) {
-        if (!root.stackViewRef)
-            return
-
-        var component = Qt.createComponent("qrc:/qt/qml/BookReader/qml/pages/BookCoverPage.qml")
-        if (component.status === Component.Ready) {
-            var page = component.createObject(root.stackViewRef, {
-                stackViewRef: root.stackViewRef,
-                bookId: model.bookId,
-                bookTitle: model.title,
-                annotation: model.annotation,
-                coverPath: model.coverPath,
-                authorId: model.authorId,
-                authorEmail: model.authorEmail
-            })
-            if (page) {
-                root.stackViewRef.push(page)
-            } else {
-                console.error("Не удалось создать BookCoverPage")
-            }
-        } else {
-            console.error("Ошибка загрузки компонента BookCoverPage:", component.errorString())
-        }
-    }
-
     ColumnLayout {
         anchors.fill: parent
 
@@ -48,10 +23,12 @@ Rectangle {
             Layout.fillWidth: true
             Layout.fillHeight: true
             contentHeight: contentColumn.height
+            clip: true
 
             Column {
                 id: contentColumn
-                width: parent.width
+                width: Math.min(parent.width, 800)
+                anchors.horizontalCenter: parent.horizontalCenter
                 padding: 16
                 spacing: 16
 
@@ -69,32 +46,100 @@ Rectangle {
                     }
                 }
 
+                Text {
+                    visible: bookListModel.rowCount() === 0
+                    text: "У вас пока нет книг. Нажмите 'Добавить книгу', чтобы создать первую."
+                    font.pixelSize: 16
+                    color: "#9F9AA4"
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    wrapMode: Text.Wrap
+                    width: parent.width
+                    horizontalAlignment: Text.AlignHCenter
+                }
+
                 Repeater {
                     model: bookListModel
-                    BookCard {
-                        bookTitle: model.title
-                        coverPath: model.coverPath
-                        stackViewRef: root.stackViewRef
-                        onClicked: {
-                            root.openBookCover(
-                                model.bookId,
-                                model.title,
-                                model.annotation,
-                                model.coverPath,
-                                model.authorId
-                            )
+
+                    Rectangle {
+                        width: 160
+                        height: 220
+                        radius: 8
+                        color: "#CFD8D7"
+
+                        Column {
+                            anchors.fill: parent
+                            anchors.margins: 8
+                            spacing: 8
+
+                            Rectangle {
+                                width: parent.width
+                                height: 140
+                                radius: 6
+                                color: "#B5C9C3"
+
+                                Image {
+                                    anchors.fill: parent
+                                    anchors.margins: 4
+                                    fillMode: Image.PreserveAspectCrop
+                                    visible: model.coverPath.length > 0
+                                    source: model.coverPath.length > 0 ? "file:///" + model.coverPath : ""
+                                }
+
+                                Text {
+                                    anchors.centerIn: parent
+                                    text: "Обложка"
+                                    color: "#FFFFFF"
+                                    font.pixelSize: 14
+                                    visible: model.coverPath.length === 0
+                                }
+                            }
+
+                            Text {
+                                width: parent.width
+                                height: 50
+                                text: model.title
+                                font.pixelSize: 12
+                                font.bold: true
+                                color: "#2C2C2C"
+                                wrapMode: Text.Wrap
+                                maximumLineCount: 2
+                                elide: Text.ElideRight
+                            }
+                        }
+
+                        MouseArea {
+                            anchors.fill: parent
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: {
+                                if (root.stackViewRef) {
+                                    root.stackViewRef.push(
+                                        "qrc:/qt/qml/BookReader/qml/pages/BookCoverPage.qml",
+                                        {
+                                            stackViewRef: root.stackViewRef,
+                                            bookId: model.bookId,
+                                            bookTitle: model.title,
+                                            annotation: model.annotation,
+                                            coverPath: model.coverPath,
+                                            authorId: model.authorId,
+                                            authorEmail: model.authorEmail
+                                        }
+                                    )
+                                }
+                            }
                         }
                     }
                 }
 
-                Text {
-                    visible: bookListModel.rowCount() === 0
-                    text: "У вас пока нет книг. Создайте первую!"
-                    font.pixelSize: 16
-                    color: "#9F9AA4"
-                    anchors.horizontalCenter: parent.horizontalCenter
-                }
+                Item { width: 1; height: 40 }
             }
+        }
+    }
+
+    Component.onCompleted: {
+        if (userManager.isLoggedIn && userManager.currentUserId > 0) {
+            bookListModel.loadByAuthorId(userManager.currentUserId)
+        } else {
+            console.log("Пользователь не авторизован")
         }
     }
 }

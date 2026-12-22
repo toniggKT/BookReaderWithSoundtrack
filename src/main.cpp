@@ -14,17 +14,17 @@
 #include "core/TrackValidator.h"
 
 int main(int argc, char *argv[]) {
-    QGuiApplication app(argc, argv);
+    QGuiApplication app(argc, argv); // Создаёт объект GUI-приложения Qt
     QQuickStyle::setStyle("Material");
 
-    qDebug() << "Доступные SQL-драйверы:" << QSqlDatabase::drivers();
+    qDebug() << "Доступные SQL-драйверы:" << QSqlDatabase::drivers(); // Выводит список доступных SQL-драйверов
 
     if (!QSqlDatabase::isDriverAvailable("QPSQL")) {
         qCritical() << "Драйвер QPSQL не найден! Подключение к PostgreSQL невозможно.";
         return -1;
     }
 
-    DatabaseManager dbManager;
+    DatabaseManager dbManager; // Создаёт объект управления подключением к БД
     if (!dbManager.openDatabase("localhost", 5432, "book_reader_db", "postgres", "1")) {
         qCritical() << "Не удалось подключиться к базе данных.";
         return -1;

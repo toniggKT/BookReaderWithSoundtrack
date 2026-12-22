@@ -128,6 +128,46 @@ void BookListModel::loadByAuthor(int userId) {
     qDebug() << "Загружено книг автора:" << m_books.size();
 }
 
+void BookListModel::loadByAuthorId(int authorId) {
+    if (!m_db.isOpen()) {
+        qWarning() << "База данных не открыта";
+        return;
+    }
+
+    beginResetModel();
+    m_books.clear();
+
+    QSqlQuery query(m_db);
+    query.prepare(
+        "SELECT b.id, b.title, b.annotation, b.cover_path, b.author_id, u.email "
+        "FROM Books b "
+        "JOIN Users u ON b.author_id = u.id "
+        "WHERE b.author_id = :author_id "
+        "ORDER BY b.created_at DESC"
+        );
+    query.bindValue(":author_id", authorId);
+
+    if (!query.exec()) {
+        qCritical() << "Ошибка загрузки книг автора:" << query.lastError().text();
+        endResetModel();
+        return;
+    }
+
+    while (query.next()) {
+        BookData book;
+        book.id = query.value(0).toInt();
+        book.title = query.value(1).toString();
+        book.annotation = query.value(2).toString();
+        book.coverPath = query.value(3).toString();
+        book.authorId = query.value(4).toInt();
+        book.authorEmail = query.value(5).toString();
+        m_books.append(book);
+    }
+
+    endResetModel();
+    qDebug() << "Загружено книг автора" << authorId << ":" << m_books.size();
+}
+
 void BookListModel::loadFavorites(int userId) {
     if (!m_db.isOpen()) {
         qWarning() << "База данных не открыта";

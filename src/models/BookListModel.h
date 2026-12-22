@@ -27,11 +27,13 @@ public:
         AuthorEmailRole
     };
 
+
     explicit BookListModel(QObject *parent = nullptr);
 
     void setDatabase(QSqlDatabase db);
 
     Q_INVOKABLE void loadAllBooks();
+    Q_INVOKABLE void loadByAuthorId(int authorId);
     Q_INVOKABLE void loadByAuthor(int userId);
     Q_INVOKABLE void loadFavorites(int userId);
 
