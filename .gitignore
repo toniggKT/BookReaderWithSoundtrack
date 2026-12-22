@@ -2,6 +2,11 @@
 build/
 build-*/
 cmake-build-*/
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+*.cmake
 
 # Артефакты Qt
 *.pro.user
@@ -20,6 +25,12 @@ cmake-build-*/
 *.pdb
 *.ilk
 
+# Qt / CMake локальные настройки
+*.pro.user
+*.pro.user.*
+CMakeLists.txt.user
+CMakeLists.txt.user.*
+
 # QML cache
 .qmlcache/
 *.qmlc
@@ -30,6 +41,17 @@ cmake-build-*/
 moc_*.cpp
 qrc_*.cpp
 ui_*.h
+moc_*.h
+
+
+
+# Временные файлы
+*.tmp
+*.log
+*.bak
+*~
+.DS_Store
+Thumbs.db
 
 # IDE
 .idea/
@@ -38,6 +60,8 @@ ui_*.h
 *.swp
 *.swo
 *~
+.qtcreator/
+*.kdev4
 
 # Система
 .DS_Store
@@ -56,6 +80,10 @@ CTestTestfile.cmake
 # Бинарники
 bin/
 lib/
+
+# Отладочные символы
+*.pdb
+*.ilk
 
 # БД (если создаются локально)
 *.db
